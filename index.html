@@ -25,6 +25,30 @@ button{font:inherit;cursor:pointer}.btn{border:0;border-radius:13px;padding:12px
 .status{font-weight:750;margin:10px 0 0;line-height:1.45}.players{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.player{background:#273750;border-radius:12px;padding:9px 11px;display:flex;align-items:center;justify-content:space-between;gap:5px}.player.active{outline:2px solid #fff}.dot{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:6px;vertical-align:middle}.redbg{background:var(--red)}.greenbg{background:var(--green)}.yellowbg{background:var(--yellow)}.bluebg{background:var(--blue)}
 .rules{font-size:13px;color:var(--muted);line-height:1.6}.foot{text-align:center;color:#8fa0ba;font-size:11px;margin:15px}
 @media(max-width:420px){body{padding:9px}.panel{padding:11px}.die{width:56px;height:56px;font-size:36px}.btn{padding:11px 13px}}
+
+/* 3D visual upgrade */
+body{background:radial-gradient(ellipse at 50% -10%,#536d91 0%,#243954 38%,#0b1424 78%);perspective:1200px}
+.panel{background:linear-gradient(145deg,#304766 0%,#192a43 55%,#142238 100%);border:1px solid #58708f;box-shadow:0 18px 34px #0008,inset 0 1px 0 #ffffff24,inset 0 -3px 8px #0003}
+.brand{text-shadow:0 3px 0 #17253b,0 6px 12px #0008;letter-spacing:.4px}
+.btn{background:linear-gradient(145deg,#79a5ff,#3562d8 58%,#2448a9);border:1px solid #9bbaff;box-shadow:0 5px 0 #1c347c,0 9px 16px #0006,inset 0 1px 0 #ffffff75;text-shadow:0 1px 2px #17306b;transform:translateY(0);transition:transform .12s ease,box-shadow .12s ease,filter .12s ease}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #1c347c,0 3px 7px #0006}
+.btn.secondary{background:linear-gradient(145deg,#60738f,#344762 65%,#263750);border-color:#8498b5;box-shadow:0 5px 0 #17263b,0 9px 16px #0006,inset 0 1px 0 #ffffff55}
+#board{background:linear-gradient(145deg,#f7fbff,#a9bad2);border:6px solid #526b8d;border-radius:17px;box-shadow:0 13px 0 #172b48,0 22px 30px #0009,inset 0 2px 4px #fff;transform:rotateX(2deg)}
+.cell{border-color:#91a2b9;box-shadow:inset 1px 1px 2px #fff9,inset -1px -1px 2px #263b5722}
+.track{background:linear-gradient(145deg,#fff,#dce7f5)}
+.home-red{background:linear-gradient(145deg,#ffdce1,#ee8998)}.home-green{background:linear-gradient(145deg,#d9fff0,#79d9b7)}.home-yellow{background:linear-gradient(145deg,#fff5c9,#edce66)}.home-blue{background:linear-gradient(145deg,#e2efff,#83b2ed)}
+.lane-red{background:linear-gradient(145deg,#ffb4bf,#df5268)}.lane-green{background:linear-gradient(145deg,#a7f5d9,#3ebc91)}.lane-yellow{background:linear-gradient(145deg,#ffedaa,#e3b638)}.lane-blue{background:linear-gradient(145deg,#b9d9ff,#5b91dc)}
+.base{background:linear-gradient(145deg,#ffffff,#dce5f1);border:2px solid #fff;box-shadow:0 4px 8px #263b5766,inset 0 2px 4px #fff}
+.base-dot{background:radial-gradient(circle at 32% 25%,#fff 0%,#f1f5fb 35%,#9eacc0 100%);box-shadow:inset 0 3px 5px #52627a66,0 2px 3px #263b5744}
+.center{background:conic-gradient(from 45deg,var(--green) 0 25%,var(--yellow) 0 50%,var(--blue) 0 75%,var(--red) 0);box-shadow:inset 0 0 0 2px #ffffffaa,inset 0 0 8px #0004}
+.die{background:linear-gradient(145deg,#fff,#d8e1ef);border:1px solid #fff;box-shadow:0 6px 0 #9aa9bd,0 10px 16px #0005,inset 0 2px 4px #fff;text-shadow:0 1px 0 #fff}
+.token{border:2px solid #fff;box-shadow:0 4px 0 #0005,0 7px 9px #0006,inset 0 3px 5px #ffffff9c,inset 0 -4px 6px #0003;transition:filter .15s ease}
+.token.red{background:radial-gradient(circle at 30% 23%,#ffb1ba,#ed4058 55%,#9f1830)}.token.green{background:radial-gradient(circle at 30% 23%,#b5ffe3,#20bd89 55%,#08734e)}.token.yellow{background:radial-gradient(circle at 30% 23%,#fff1a8,#f0bd32 55%,#a87508)}.token.blue{background:radial-gradient(circle at 30% 23%,#c5e2ff,#438cf0 55%,#174c9e)}
+.token.selectable{outline:3px solid #fff;box-shadow:0 0 0 5px #ffffff55,0 6px 12px #0008,inset 0 3px 5px #ffffffaa;animation:pulse .8s infinite alternate}
+.player{background:linear-gradient(145deg,#354d6c,#20334e);border:1px solid #526b8a;box-shadow:0 3px 7px #0004,inset 0 1px 0 #ffffff20}
+.player.active{outline:2px solid #fff;box-shadow:0 0 0 3px #ffffff24,0 5px 10px #0006}
+@media(max-width:420px){#board{border-width:4px;box-shadow:0 9px 0 #172b48,0 16px 22px #0009}}
+
 </style>
 </head>
 <body>
