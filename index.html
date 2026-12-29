@@ -46,7 +46,7 @@ const track=[[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[
 const lanes=[[[1,7],[2,7],[3,7],[4,7],[5,7]],[[7,13],[7,12],[7,11],[7,10],[7,9]],[[13,7],[12,7],[11,7],[10,7],[9,7]],[[7,1],[7,2],[7,3],[7,4],[7,5]]];
 const bases=[{r:0,c:0,cls:'home-red'},{r:0,c:9,cls:'home-green'},{r:9,c:9,cls:'home-yellow'},{r:9,c:0,cls:'home-blue'}];
 const safe=[0,8,13,21,26,34,39,47];
-let current=0,rolled=null,gameOver=false;
+let current=0,rolled=null,gameOver=false,moving=false,moveVersion=0;
 let pieces=Array.from({length:4},()=>Array(4).fill(-1));
 const board=document.getElementById('board');
 function key(r,c){return r+'-'+c}
@@ -82,22 +82,32 @@ function render(){
  }));
  document.getElementById('turn').textContent=gameOver?'খেলা শেষ':names[current]+'-এর পালা';
  document.getElementById('hint').textContent=rolled===null?'ডাইস ঘোরান':'ঘুঁটি বেছে নিন ( '+rolled+' )';
- document.getElementById('roll').disabled=rolled!==null||gameOver;
+ document.getElementById('roll').disabled=rolled!==null||gameOver||moving;
  document.getElementById('players').innerHTML=names.map((n,p)=>`<div class="player ${p===current?'active':''}"><span><i class="dot ${colors[p]}bg"></i>${n}</span><span class="muted">${pieces[p].filter(x=>x===57).length}/4 Home</span></div>`).join('');
 }
 function canMove(p,t,d){const s=pieces[p][t];if(s===57)return false;if(s===-1)return d===6;return s+d<=57}
 function nextPlayer(){current=(current+1)%4;rolled=null;render()}
 function rollDice(){
- if(rolled!==null||gameOver)return;
+ if(rolled!==null||gameOver||moving)return;
  const d=Math.floor(Math.random()*6)+1;rolled=d;document.getElementById('die').textContent=faces[d-1];
  const moves=pieces[current].map((_,t)=>canMove(current,t,d)?t:-1).filter(t=>t>=0);
  if(!moves.length){document.getElementById('status').textContent=names[current]+' '+d+' তুলেছেন, কিন্তু চাল দেওয়ার মতো ঘুঁটি নেই।';if(d===6){rolled=null;setTimeout(()=>{document.getElementById('status').textContent='৬ পেয়েছেন, আবার ডাইস ঘোরান!';render()},650)}else setTimeout(nextPlayer,850);}
  else {document.getElementById('status').textContent=moves.length===1?'হাইলাইট করা ঘুঁটিতে চাপ দিন।':'যে ঘুঁটি চালতে চান সেটিতে চাপ দিন।';}
  render();
 }
-function choose(p,t){
- if(p!==current||rolled===null||!canMove(p,t,rolled)||gameOver)return;
- const d=rolled,old=pieces[p][t];let next=old===-1?0:old+d;pieces[p][t]=next;
+async function choose(p,t){
+ if(p!==current||rolled===null||!canMove(p,t,rolled)||gameOver||moving)return;
+ const d=rolled,old=pieces[p][t],next=old===-1?0:old+d;
+ const version=++moveVersion;
+ moving=true;rolled=null;render();
+ // Move one square at a time so the path is visible instead of jumping.
+ for(let step=old===-1?0:old+1;step<=next;step++){
+  if(version!==moveVersion)return;
+  pieces[p][t]=step;
+  render();
+  await new Promise(resolve=>setTimeout(resolve,180));
+ }
+ if(version!==moveVersion)return;
  let captured=0;
  if(next<=51){
   const absolute=(p*13+next)%52;
@@ -106,13 +116,13 @@ function choose(p,t){
   }
  }
  const won=pieces[p].every(s=>s===57);
- rolled=null;
+ moving=false;
  if(won){gameOver=true;document.getElementById('status').textContent='🏆 '+names[p]+' জিতেছেন! নতুন খেলা চাপুন।';}
  else if(d===6||captured>0||next===57){document.getElementById('status').textContent=captured?names[p]+' ঘুঁটি কেটেছেন! আবার চাল দিন।':next===57?'ঘুঁটি Home-এ পৌঁছেছে! আবার চাল দিন।':'৬ পেয়েছেন! আবার ডাইস ঘোরান।';}
  else {document.getElementById('status').textContent=names[p]+' চাল দিয়েছেন। পরের খেলোয়াড়ের পালা।';current=(current+1)%4;}
  render();
 }
-function reset(){current=0;rolled=null;gameOver=false;pieces=Array.from({length:4},()=>Array(4).fill(-1));document.getElementById('die').textContent='⚀';document.getElementById('status').textContent='নতুন খেলা শুরু হয়েছে। লাল-এর পালা।';render()}
+function reset(){moveVersion++;moving=false;current=0;rolled=null;gameOver=false;pieces=Array.from({length:4},()=>Array(4).fill(-1));document.getElementById('die').textContent='⚀';document.getElementById('status').textContent='নতুন খেলা শুরু হয়েছে। লাল-এর পালা।';render()}
 document.getElementById('roll').addEventListener('click',rollDice);
 document.getElementById('restart').addEventListener('click',reset);
 makeBoard();render();
