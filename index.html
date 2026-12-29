@@ -26,28 +26,31 @@ button{font:inherit;cursor:pointer}.btn{border:0;border-radius:13px;padding:12px
 .rules{font-size:13px;color:var(--muted);line-height:1.6}.foot{text-align:center;color:#8fa0ba;font-size:11px;margin:15px}
 @media(max-width:420px){body{padding:9px}.panel{padding:11px}.die{width:56px;height:56px;font-size:36px}.btn{padding:11px 13px}}
 
-/* 3D visual upgrade */
-body{background:radial-gradient(ellipse at 50% -10%,#536d91 0%,#243954 38%,#0b1424 78%);perspective:1200px}
-.panel{background:linear-gradient(145deg,#304766 0%,#192a43 55%,#142238 100%);border:1px solid #58708f;box-shadow:0 18px 34px #0008,inset 0 1px 0 #ffffff24,inset 0 -3px 8px #0003}
-.brand{text-shadow:0 3px 0 #17253b,0 6px 12px #0008;letter-spacing:.4px}
-.btn{background:linear-gradient(145deg,#79a5ff,#3562d8 58%,#2448a9);border:1px solid #9bbaff;box-shadow:0 5px 0 #1c347c,0 9px 16px #0006,inset 0 1px 0 #ffffff75;text-shadow:0 1px 2px #17306b;transform:translateY(0);transition:transform .12s ease,box-shadow .12s ease,filter .12s ease}
-.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #1c347c,0 3px 7px #0006}
-.btn.secondary{background:linear-gradient(145deg,#60738f,#344762 65%,#263750);border-color:#8498b5;box-shadow:0 5px 0 #17263b,0 9px 16px #0006,inset 0 1px 0 #ffffff55}
-#board{background:linear-gradient(145deg,#f7fbff,#a9bad2);border:6px solid #526b8d;border-radius:17px;box-shadow:0 13px 0 #172b48,0 22px 30px #0009,inset 0 2px 4px #fff;transform:rotateX(2deg)}
-.cell{border-color:#91a2b9;box-shadow:inset 1px 1px 2px #fff9,inset -1px -1px 2px #263b5722}
-.track{background:linear-gradient(145deg,#fff,#dce7f5)}
-.home-red{background:linear-gradient(145deg,#ffdce1,#ee8998)}.home-green{background:linear-gradient(145deg,#d9fff0,#79d9b7)}.home-yellow{background:linear-gradient(145deg,#fff5c9,#edce66)}.home-blue{background:linear-gradient(145deg,#e2efff,#83b2ed)}
-.lane-red{background:linear-gradient(145deg,#ffb4bf,#df5268)}.lane-green{background:linear-gradient(145deg,#a7f5d9,#3ebc91)}.lane-yellow{background:linear-gradient(145deg,#ffedaa,#e3b638)}.lane-blue{background:linear-gradient(145deg,#b9d9ff,#5b91dc)}
-.base{background:linear-gradient(145deg,#ffffff,#dce5f1);border:2px solid #fff;box-shadow:0 4px 8px #263b5766,inset 0 2px 4px #fff}
-.base-dot{background:radial-gradient(circle at 32% 25%,#fff 0%,#f1f5fb 35%,#9eacc0 100%);box-shadow:inset 0 3px 5px #52627a66,0 2px 3px #263b5744}
-.center{background:conic-gradient(from 45deg,var(--green) 0 25%,var(--yellow) 0 50%,var(--blue) 0 75%,var(--red) 0);box-shadow:inset 0 0 0 2px #ffffffaa,inset 0 0 8px #0004}
-.die{background:linear-gradient(145deg,#fff,#d8e1ef);border:1px solid #fff;box-shadow:0 6px 0 #9aa9bd,0 10px 16px #0005,inset 0 2px 4px #fff;text-shadow:0 1px 0 #fff}
-.token{border:2px solid #fff;box-shadow:0 4px 0 #0005,0 7px 9px #0006,inset 0 3px 5px #ffffff9c,inset 0 -4px 6px #0003;transition:filter .15s ease}
-.token.red{background:radial-gradient(circle at 30% 23%,#ffb1ba,#ed4058 55%,#9f1830)}.token.green{background:radial-gradient(circle at 30% 23%,#b5ffe3,#20bd89 55%,#08734e)}.token.yellow{background:radial-gradient(circle at 30% 23%,#fff1a8,#f0bd32 55%,#a87508)}.token.blue{background:radial-gradient(circle at 30% 23%,#c5e2ff,#438cf0 55%,#174c9e)}
-.token.selectable{outline:3px solid #fff;box-shadow:0 0 0 5px #ffffff55,0 6px 12px #0008,inset 0 3px 5px #ffffffaa;animation:pulse .8s infinite alternate}
-.player{background:linear-gradient(145deg,#354d6c,#20334e);border:1px solid #526b8a;box-shadow:0 3px 7px #0004,inset 0 1px 0 #ffffff20}
-.player.active{outline:2px solid #fff;box-shadow:0 0 0 3px #ffffff24,0 5px 10px #0006}
-@media(max-width:420px){#board{border-width:4px;box-shadow:0 9px 0 #172b48,0 16px 22px #0009}}
+/* Smooth, clean 3D visual upgrade */
+body{background:radial-gradient(ellipse at 50% -12%,#344b6b 0%,#1a2b44 43%,#091321 100%)}
+.panel{background:linear-gradient(145deg,#263d5b 0%,#192b45 58%,#142238 100%);border:1px solid #526987;box-shadow:0 12px 26px #0006,inset 0 1px 0 #ffffff18}
+.brand{text-shadow:0 2px 5px #0008;letter-spacing:.2px}
+.btn{background:linear-gradient(180deg,#6f96f5,#3d68d5);border:1px solid #91b0ff;box-shadow:0 3px 0 #24458f,0 6px 12px #0005;transition:transform .12s ease,filter .12s ease}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #24458f,0 3px 7px #0005}
+.btn.secondary{background:linear-gradient(180deg,#526984,#2d425e);border-color:#7188a5;box-shadow:0 3px 0 #1a2a40,0 6px 12px #0005}
+#board{background:#e8eef7;border:5px solid #526b8a;border-radius:16px;box-shadow:0 8px 0 #172b48,0 16px 24px #0008;transform:none}
+.cell{border:1px solid #c5cfdd;box-shadow:none}
+.track{background:#f8faff}
+.home-red{background:#f4a9b4}.home-green{background:#9ce2c8}.home-yellow{background:#f5d982}.home-blue{background:#a9cafa}
+.lane-red{background:#e96b7d}.lane-green{background:#48c69b}.lane-yellow{background:#eac34f}.lane-blue{background:#6ea7ef}
+.base{background:#fff;border:2px solid #fff;box-shadow:0 2px 5px #253b5550;border-radius:15%}
+.base-dot{background:#f5f8fc;box-shadow:inset 0 1px 3px #6b7c9455}
+.center{background:conic-gradient(from 45deg,var(--green) 0 25%,var(--yellow) 0 50%,var(--blue) 0 75%,var(--red) 0);box-shadow:inset 0 0 0 1px #ffffffaa}
+.die{background:linear-gradient(145deg,#fff,#e1e8f2);border:1px solid #fff;box-shadow:0 4px 0 #9aa9bd,0 7px 12px #0004}
+.token{border:2px solid #fff;box-shadow:0 3px 0 #0004,0 5px 8px #0005,inset 0 2px 3px #ffffff99;transition:filter .15s ease}
+.token.red{background:radial-gradient(circle at 32% 25%,#ffb7c0,#ed4c62 68%,#bd263e)}
+.token.green{background:radial-gradient(circle at 32% 25%,#baffdf,#25bd8d 68%,#10805d)}
+.token.yellow{background:radial-gradient(circle at 32% 25%,#fff0a8,#efc13f 68%,#b27b0c)}
+.token.blue{background:radial-gradient(circle at 32% 25%,#c8e4ff,#4b91ed 68%,#245cae)}
+.token.selectable{outline:3px solid #fff;box-shadow:0 0 0 4px #ffffff44,0 5px 9px #0006,inset 0 2px 3px #ffffffaa;animation:pulse .8s infinite alternate}
+.player{background:linear-gradient(145deg,#304967,#20334e);border:1px solid #526b8a;box-shadow:0 2px 5px #0003}
+.player.active{outline:2px solid #fff;box-shadow:0 0 0 3px #ffffff20}
+@media(max-width:420px){#board{border-width:4px;box-shadow:0 6px 0 #172b48,0 12px 18px #0008}}
 
 </style>
 </head>
