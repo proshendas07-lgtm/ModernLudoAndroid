@@ -1,14 +1,121 @@
 <!doctype html>
-<html lang="en">
+<html lang="bn">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
 <title>Modern Ludo</title>
 <style>
-:root{color-scheme:dark;--bg:#101522;--panel:#1b2435;--muted:#9eabc0}*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#263550,#101522 60%);font-family:system-ui,Arial;color:#fff;min-height:100vh;padding:18px}.app{max-width:620px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.logo{font-size:25px;font-weight:900;letter-spacing:.5px}.sub{color:var(--muted);font-size:12px}.panel{background:#1b2435dd;border:1px solid #34415a;border-radius:20px;padding:16px;margin-top:16px;box-shadow:0 14px 35px #0005}.board{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;aspect-ratio:1;background:#27344a;padding:7px;border-radius:18px;margin-top:14px}.home{display:grid;place-items:center;border-radius:12px;font-size:clamp(25px,8vw,48px);font-weight:900;min-height:0}.red{background:#c94354}.green{background:#229b78}.yellow{background:#e0b43d;color:#30250a}.blue{background:#397bd0}.center{background:#e9edf5;color:#182235;display:grid;place-items:center;border-radius:12px;font-size:30px}.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.die{font-size:44px;background:#fff;color:#172033;border-radius:14px;width:72px;height:72px;display:grid;place-items:center;box-shadow:inset 0 -5px #ccd3df}.btn{border:0;border-radius:13px;padding:13px 17px;font-weight:800;color:white;background:#4c78ed;font-size:15px}.btn.secondary{background:#34435e}.players{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.player{padding:10px;border-radius:12px;background:#27344a}.small{font-size:12px;color:var(--muted)}.status{font-weight:700;margin:8px 0 0}.foot{font-size:11px;color:#8794a9;text-align:center;margin:16px 0}
-</style></head>
-<body><main class="app"><div class="top"><div><div class="logo">🎲 MODERN LUDO</div><div class="sub">Play together • Pass & Play</div></div><button class="btn secondary" onclick="reset()">Restart</button></div>
-<section class="panel"><div class="controls"><div><b id="turn">Red's turn</b><div class="small">Roll the dice, then move a token</div></div><div class="die" id="die">⚀</div><button class="btn" onclick="roll()">ROLL DICE</button></div>
-<div class="board"><div class="home red">🔴</div><div class="home green">🟢</div><div class="home yellow">🟡</div><div class="home blue">🔵</div><div class="center">🏆</div><div class="home red">🔴</div><div class="home yellow">🟡</div><div class="home blue">🔵</div><div class="home green">🟢</div></div>
-<p class="status" id="status">Welcome! Tap Roll Dice to start.</p></section>
-<section class="panel"><b>Players</b><div class="players" style="margin-top:10px"><div class="player">🔴 Red <span class="small">· Player 1</span></div><div class="player">🟢 Green <span class="small">· Player 2</span></div><div class="player">🟡 Yellow <span class="small">· Player 3</span></div><div class="player">🔵 Blue <span class="small">· Player 4</span></div></div><p class="small">Starter demo: dice and turn rotation only. Full token movement, online rooms, ads and purchases are not implemented in this starter.</p></section><div class="foot">No real-money betting or cash prizes.</div></main>
-<script>const names=['Red','Green','Yellow','Blue'],faces=['⚀','⚁','⚂','⚃','⚄','⚅'];let turn=0,last=0;function roll(){last=Math.floor(Math.random()*6)+1;document.getElementById('die').textContent=faces[last-1];document.getElementById('status').textContent=names[turn]+' rolled '+last+'. Turn passed to next player.';turn=(turn+1)%4;document.getElementById('turn').textContent=names[turn]+"'s turn"}function reset(){turn=0;last=0;document.getElementById('die').textContent='⚀';document.getElementById('turn').textContent="Red's turn";document.getElementById('status').textContent='Game restarted. Red goes first.'}</script></body></html>
+:root{--bg:#101827;--panel:#1b2940;--line:#34445f;--muted:#aebbd0;--red:#e84b60;--green:#20b887;--yellow:#f2c342;--blue:#438cf0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#263957,#101827 65%);color:#f7f9ff;font-family:system-ui,Arial,sans-serif;padding:14px;min-height:100vh}
+.app{max-width:720px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:clamp(22px,6vw,32px);font-weight:900}.muted{color:var(--muted);font-size:13px}.panel{background:#1b2940ed;border:1px solid var(--line);border-radius:20px;padding:14px;margin-top:14px;box-shadow:0 12px 30px #0004}
+button{font:inherit;cursor:pointer}.btn{border:0;border-radius:13px;padding:12px 17px;font-weight:800;color:white;background:#4b78ee}.btn:disabled{opacity:.45;cursor:not-allowed}.secondary{background:#34445f}.turnrow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.die{width:66px;height:66px;border-radius:15px;background:#fff;color:#152238;display:grid;place-items:center;font-size:42px;box-shadow:inset 0 -5px #cbd3df}
+#board{width:min(100%,620px);aspect-ratio:1;margin:14px auto 8px;display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr);background:#dce4f2;border:5px solid #34445f;border-radius:13px;overflow:hidden;position:relative}
+.cell{border:1px solid #b7c3d5;display:flex;align-items:center;justify-content:center;position:relative;min-width:0;min-height:0}
+.track{background:#fff}.home-red{background:#f7c3ca}.home-green{background:#b6efdc}.home-yellow{background:#fae8a6}.home-blue{background:#c3dafb}
+.base{position:absolute;inset:12%;border-radius:13%;background:#fff9;border:2px solid #ffffffaa;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8%;padding:10%}
+.base-dot{border-radius:50%;background:#fff;box-shadow:inset 0 2px 5px #0002}
+.lane-red{background:#ef8290}.lane-green{background:#6bd7b1}.lane-yellow{background:#f5d56b}.lane-blue{background:#83b5f6}
+.center{background:conic-gradient(var(--green) 0 25%,var(--yellow) 0 50%,var(--blue) 0 75%,var(--red) 0);border:1px solid #fff}
+.start{box-shadow:inset 0 0 0 3px #fff}
+.token{width:88%;height:88%;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 4px #0007;display:grid;place-items:center;color:white;font-size:clamp(8px,2.4vw,15px);font-weight:900;z-index:3;padding:0}
+.token.red{background:var(--red)}.token.green{background:var(--green)}.token.yellow{background:var(--yellow);color:#493500}.token.blue{background:var(--blue)}
+.token.selectable{outline:3px solid #fff;animation:pulse .8s infinite alternate}.token.finished{opacity:.5}
+@keyframes pulse{to{transform:scale(1.14)}}
+.status{font-weight:750;margin:10px 0 0;line-height:1.45}.players{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.player{background:#273750;border-radius:12px;padding:9px 11px;display:flex;align-items:center;justify-content:space-between;gap:5px}.player.active{outline:2px solid #fff}.dot{display:inline-block;width:13px;height:13px;border-radius:50%;margin-right:6px;vertical-align:middle}.redbg{background:var(--red)}.greenbg{background:var(--green)}.yellowbg{background:var(--yellow)}.bluebg{background:var(--blue)}
+.rules{font-size:13px;color:var(--muted);line-height:1.6}.foot{text-align:center;color:#8fa0ba;font-size:11px;margin:15px}
+@media(max-width:420px){body{padding:9px}.panel{padding:11px}.die{width:56px;height:56px;font-size:36px}.btn{padding:11px 13px}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="top"><div><div class="brand">🎲 MODERN LUDO</div><div class="muted">৪ জন • একই ফোনে খেলুন</div></div><button class="btn secondary" id="restart">নতুন খেলা</button></header>
+<section class="panel">
+ <div class="turnrow"><div><b id="turn">লাল-এর পালা</b><div class="muted" id="hint">ডাইস ঘোরান</div></div><div class="die" id="die">⚀</div><button class="btn" id="roll">ডাইস ঘোরান</button></div>
+ <div id="board" aria-label="Ludo board"></div>
+ <p class="status" id="status">স্বাগতম! ডাইস ঘুরিয়ে খেলা শুরু করুন।</p>
+</section>
+<section class="panel"><b>খেলোয়াড়</b><div class="players" id="players" style="margin-top:10px"></div></section>
+<section class="panel rules"><b>খেলার নিয়ম</b><br>• ঘুঁটি বের করতে ৬ তুলতে হবে।<br>• প্রতিপক্ষের ঘুঁটি কাটলে সেটি ঘরে ফিরে যাবে।<br>• নিরাপদ ঘরে ঘুঁটি কাটা যাবে না।<br>• নিজের সব ৪টি ঘুঁটি Home-এ পৌঁছালে জয়ী হবেন।<br>• ৬, ঘুঁটি কাটা বা Home-এ পৌঁছালে অতিরিক্ত চাল পাবেন।</section>
+<div class="foot">Modern Ludo • No betting or cash prizes</div>
+</main>
+<script>
+const names=['লাল','সবুজ','হলুদ','নীল'], colors=['red','green','yellow','blue'];
+const faces=['⚀','⚁','⚂','⚃','⚄','⚅'];
+const track=[[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]];
+const lanes=[[[1,7],[2,7],[3,7],[4,7],[5,7]],[[7,13],[7,12],[7,11],[7,10],[7,9]],[[13,7],[12,7],[11,7],[10,7],[9,7]],[[7,1],[7,2],[7,3],[7,4],[7,5]]];
+const bases=[{r:0,c:0,cls:'home-red'},{r:0,c:9,cls:'home-green'},{r:9,c:9,cls:'home-yellow'},{r:9,c:0,cls:'home-blue'}];
+const safe=[0,8,13,21,26,34,39,47];
+let current=0,rolled=null,gameOver=false;
+let pieces=Array.from({length:4},()=>Array(4).fill(-1));
+const board=document.getElementById('board');
+function key(r,c){return r+'-'+c}
+function makeBoard(){
+ board.innerHTML='';
+ for(let r=0;r<15;r++)for(let c=0;c<15;c++){
+  const cell=document.createElement('div');cell.className='cell';cell.id='cell-'+key(r,c);cell.style.gridRow=r+1;cell.style.gridColumn=c+1;
+  const base=bases.find(b=>r>=b.r&&r<b.r+6&&c>=b.c&&c<b.c+6);
+  if(base){cell.classList.add(base.cls);if((r===base.r+1||r===base.r+4)&&(c===base.c+1||c===base.c+4)){const dot=document.createElement('div');dot.className='base-dot';cell.append(dot)}}
+  board.append(cell);
+ }
+ track.forEach(([r,c],i)=>{const el=document.getElementById('cell-'+key(r,c));el.classList.add('track');if(safe.includes(i))el.classList.add('start')});
+ lanes.forEach((lane,p)=>lane.forEach(([r,c])=>document.getElementById('cell-'+key(r,c)).classList.add('lane-'+colors[p])));
+ document.getElementById('cell-7-7').classList.add('center');
+}
+function coord(p,step){
+ if(step<0){const b=bases[p];const slots=[[b.r+2,b.c+2],[b.r+2,b.c+4],[b.r+4,b.c+2],[b.r+4,b.c+4]];return null}
+ if(step<=51)return track[(p*13+step)%52];
+ if(step<=56)return lanes[p][step-52];
+ return [7,7];
+}
+function render(){
+ document.querySelectorAll('.token').forEach(x=>x.remove());
+ pieces.forEach((arr,p)=>arr.forEach((step,t)=>{
+  const b=bases[p];let cell;
+  if(step<0){const slots=[[b.r+2,b.c+2],[b.r+2,b.c+4],[b.r+4,b.c+2],[b.r+4,b.c+4]];cell=document.getElementById('cell-'+key(...slots[t]));}
+  else {const [r,c]=coord(p,step);cell=document.getElementById('cell-'+key(r,c));}
+  const btn=document.createElement('button');btn.className='token '+colors[p];btn.textContent=step===57?'✓':String(t+1);btn.title=names[p]+' '+(t+1);
+  if(step===57)btn.classList.add('finished');
+  if(rolled!==null&&p===current&&canMove(p,t,rolled))btn.classList.add('selectable');
+  btn.addEventListener('click',()=>choose(p,t));
+  cell.append(btn);
+ }));
+ document.getElementById('turn').textContent=gameOver?'খেলা শেষ':names[current]+'-এর পালা';
+ document.getElementById('hint').textContent=rolled===null?'ডাইস ঘোরান':'ঘুঁটি বেছে নিন ( '+rolled+' )';
+ document.getElementById('roll').disabled=rolled!==null||gameOver;
+ document.getElementById('players').innerHTML=names.map((n,p)=>`<div class="player ${p===current?'active':''}"><span><i class="dot ${colors[p]}bg"></i>${n}</span><span class="muted">${pieces[p].filter(x=>x===57).length}/4 Home</span></div>`).join('');
+}
+function canMove(p,t,d){const s=pieces[p][t];if(s===57)return false;if(s===-1)return d===6;return s+d<=57}
+function nextPlayer(){current=(current+1)%4;rolled=null;render()}
+function rollDice(){
+ if(rolled!==null||gameOver)return;
+ const d=Math.floor(Math.random()*6)+1;rolled=d;document.getElementById('die').textContent=faces[d-1];
+ const moves=pieces[current].map((_,t)=>canMove(current,t,d)?t:-1).filter(t=>t>=0);
+ if(!moves.length){document.getElementById('status').textContent=names[current]+' '+d+' তুলেছেন, কিন্তু চাল দেওয়ার মতো ঘুঁটি নেই।';if(d===6){rolled=null;setTimeout(()=>{document.getElementById('status').textContent='৬ পেয়েছেন, আবার ডাইস ঘোরান!';render()},650)}else setTimeout(nextPlayer,850);}
+ else {document.getElementById('status').textContent=moves.length===1?'হাইলাইট করা ঘুঁটিতে চাপ দিন।':'যে ঘুঁটি চালতে চান সেটিতে চাপ দিন।';}
+ render();
+}
+function choose(p,t){
+ if(p!==current||rolled===null||!canMove(p,t,rolled)||gameOver)return;
+ const d=rolled,old=pieces[p][t];let next=old===-1?0:old+d;pieces[p][t]=next;
+ let captured=0;
+ if(next<=51){
+  const absolute=(p*13+next)%52;
+  if(!safe.includes(absolute)){
+   pieces.forEach((arr,op)=>{if(op!==p)arr.forEach((s,ot)=>{if(s>=0&&s<=51&&(op*13+s)%52===absolute){pieces[op][ot]=-1;captured++}})});
+  }
+ }
+ const won=pieces[p].every(s=>s===57);
+ rolled=null;
+ if(won){gameOver=true;document.getElementById('status').textContent='🏆 '+names[p]+' জিতেছেন! নতুন খেলা চাপুন।';}
+ else if(d===6||captured>0||next===57){document.getElementById('status').textContent=captured?names[p]+' ঘুঁটি কেটেছেন! আবার চাল দিন।':next===57?'ঘুঁটি Home-এ পৌঁছেছে! আবার চাল দিন।':'৬ পেয়েছেন! আবার ডাইস ঘোরান।';}
+ else {document.getElementById('status').textContent=names[p]+' চাল দিয়েছেন। পরের খেলোয়াড়ের পালা।';current=(current+1)%4;}
+ render();
+}
+function reset(){current=0;rolled=null;gameOver=false;pieces=Array.from({length:4},()=>Array(4).fill(-1));document.getElementById('die').textContent='⚀';document.getElementById('status').textContent='নতুন খেলা শুরু হয়েছে। লাল-এর পালা।';render()}
+document.getElementById('roll').addEventListener('click',rollDice);
+document.getElementById('restart').addEventListener('click',reset);
+makeBoard();render();
+</script>
+</body>
+</html>
